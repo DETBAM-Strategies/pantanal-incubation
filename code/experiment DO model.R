@@ -2,7 +2,9 @@ library(stanli)
 library(mgcv)
 library(readr)
 library(dplyr)
+library(ggplot2)
 library(here)
+library(cmdstanr)
 here::i_am('code/experiment DO model.R')
 library(tidybayes)
 theme_set(theme_minimal())
@@ -209,11 +211,11 @@ fit_prior <- mod$sample(
   data = stan_data,
   chains = 4,
   parallel_chains = 4,
-  iter_warmup = 500,
-  iter_sampling = 500,
+  iter_warmup = 1000,
+  iter_sampling = 1000,
   seed = 1312
 )
-saveRDS(fit_prior, here::here('data/models/Pantanal-incubation-prior.rds'))
+fit_prior$save_object(here::here('data/models/Pantanal-incubation-prior.rds'))
 # view the summary of the prior fit
 y = fit_prior$summary()
 
@@ -231,9 +233,8 @@ fit <- mod$sample(
   max_treedepth = 12,
   refresh = 250
 )
-saveRDS(fit, here::here('data/models/Pantanal-incubation-fit.rds'))
-y = fit$summary()
-
+fit$save_object(here::here('data/models/Pantanal-incubation-fit.rds'))
+fit = readRDS(here::here('data/models/Pantanal-incubation-fit.rds'))
 # visualize the daily decay estimates
 vars = 'k_rate'
 
