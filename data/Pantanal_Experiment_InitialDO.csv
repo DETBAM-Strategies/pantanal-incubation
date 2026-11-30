@@ -1,0 +1,7 @@
+Time_h,Dilution,Location,Temp_c,Conductivity us/cm,SONDE-DO_percent,SONDE-DO_mgL,DO_saturation_calculated,MEIO-Corrected
+0,0.01,Fringe,27.71,2405,24.4,1.83,7.73,8.02
+0,0.01,Deep,27.71,2405,24.4,1.83,7.73,8.02
+0,0.1,Fringe,28.16,2457,21.8,1.63,7.67,7.14
+0,0.1,Deep,28.16,2457,21.8,1.63,7.67,7.14
+0,1,Fringe,28.25,2857,21.7,1.69,7.65,7.4
+0,1,Deep,28.25,2857,21.7,1.69,7.65,7.4
