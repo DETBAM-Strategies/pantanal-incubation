@@ -6,3 +6,5 @@
 /.quarto/
 
 ignore/
+.Rproj.user
+.Rproj.user
